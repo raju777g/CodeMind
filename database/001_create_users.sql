@@ -1,0 +1,17 @@
+CREATE TABLE IF NOT EXISTS users (
+
+    id UUID PRIMARY KEY,
+
+    full_name VARCHAR(100) NOT NULL,
+
+    email VARCHAR(254) NOT NULL UNIQUE,
+
+    password_hash VARCHAR(255) NOT NULL,
+
+    role VARCHAR(20) NOT NULL DEFAULT 'USER',
+
+    created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT valid_user_role
+        CHECK (role IN ('USER', 'ADMIN'))
+);
