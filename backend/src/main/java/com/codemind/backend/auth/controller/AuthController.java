@@ -35,7 +35,7 @@ public class AuthController {
                 .body(response);
     }
 
-    // Login API
+    // Login API 
     @PostMapping("/login")
     public ResponseEntity<LoginResponse> login(
             @Valid @RequestBody LoginRequest request) {
